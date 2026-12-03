@@ -35,7 +35,8 @@ Debe transmitir: criterio técnico, ojo para el diseño (UI/UX), y dominio de he
   - Sistemas: Docker, Ubuntu
   - Herramientas: Git, GitHub
 - Experiencia:
-  - Servibyte S.L. — Desarrollador Web (Beca Cataliza) — Actual
+  - FULP — Desarrollador Web (YEI) — Actual (desde 12/2026)
+  - Servibyte S.L. — Desarrollador Web (Beca Cataliza) — 06/2026–12/2026
   - Servibyte S.L. — Desarrollador Web (Prácticas FP Dual) — 2025/2026
 - Formación: Técnico Superior DAW — CIFP Villa de Agüimes (2024-2026)
 

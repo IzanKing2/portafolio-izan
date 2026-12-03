@@ -26,12 +26,12 @@ export interface Experience extends ExperienceBase, ExperienceTranslations {
 export const experienceBase: Record<ExperienceId, ExperienceBase> = {
   fulp: {
     empresa: 'FULP',
-    periodo: '12/2026 — 12/2027',
+    periodo: '12/2026 — Present',
   },
   cataliza: {
     empresa: 'Servibyte S.L.',
     ubicacion: 'San Fernando',
-    periodo: '2026 — Present',
+    periodo: '06/2026 — 12/2026',
     detalle: 'gesticab',
   },
   'fp-dual': {
@@ -44,8 +44,11 @@ export const experienceBase: Record<ExperienceId, ExperienceBase> = {
 export const experienceI18n: Record<Locale, Record<ExperienceId, ExperienceTranslations>> = {
   en: {
     fulp: {
-      rol: 'One-year contract',
-      descripcion: ['Joining in December 2026 on a one-year contract to work on a FULP project.'],
+      rol: 'Web Developer — Youth Employment Initiative (YEI)',
+      descripcion: [
+        'Working at FULP on its projects with Laravel and software architecture.',
+        'Day-to-day work with Cursor and the methodologies I already practised: spec-driven development and agentic programming.',
+      ],
     },
     cataliza: {
       rol: 'Web Developer — Cataliza Scholarship',
@@ -65,8 +68,11 @@ export const experienceI18n: Record<Locale, Record<ExperienceId, ExperienceTrans
   },
   es: {
     fulp: {
-      rol: 'Contrato de un año',
-      descripcion: ['Incorporación en diciembre de 2026 con un contrato de un año para trabajar en un proyecto de la FULP.'],
+      rol: 'Desarrollador Web — Iniciativa de Empleo Juvenil (YEI)',
+      descripcion: [
+        'En la FULP, trabajando en sus proyectos con Laravel y arquitectura de software.',
+        'Trabajo diario con Cursor y las metodologías que ya practicaba: spec driven development y programación agéntica.',
+      ],
     },
     cataliza: {
       rol: 'Desarrollador Web — Beca Cataliza',

@@ -133,7 +133,7 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
       subtitulo: 'Plataforma multi-tenant de inscripciones y aforo — Servibyte S.L.',
       resumen:
         'Plataforma multi-tenant de inscripciones y control de aforo de eventos municipales. Se refactoriza hacia una arquitectura desacoplada con DTOs y servicios de dominio, y se lleva de PHP 7.4 y Laravel 7 (ambos sin soporte) a PHP 8.3 y Laravel 13.',
-      rol: 'Desarrollador web en el equipo de Servibyte S.L. (Beca Cataliza, desde junio de 2026). Rediseñé la plataforma a la nueva versión, erradiqué los god controllers, depuré el código, creé tests y añadí funcionalidades nuevas. También hice la actualización de PHP 7.4 a 8.3 y de Laravel 7 a 13.',
+      rol: 'Desarrollador web en el equipo de Servibyte S.L. (Beca Cataliza, de junio a diciembre de 2026). Rediseñé la plataforma a la nueva versión, erradiqué los god controllers, depuré el código, creé tests y añadí funcionalidades nuevas. También hice la actualización de PHP 7.4 a 8.3 y de Laravel 7 a 13.',
       metricas: [
         { value: '189', label: 'tests automáticos' },
         { value: '601', label: 'verificaciones' },
@@ -337,7 +337,7 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
       subtitulo: 'Multi-tenant registration and capacity platform — Servibyte S.L.',
       resumen:
         'A multi-tenant platform for registration and capacity control of municipal events. It is being refactored towards a decoupled architecture with DTOs and domain services, and moved from PHP 7.4 and Laravel 7 (both unsupported) to PHP 8.3 and Laravel 13.',
-      rol: 'Web developer on the Servibyte S.L. team (Cataliza Scholarship, since June 2026). I redesigned the platform for the new version, eradicated the god controllers, debugged the code, wrote tests and added new features. I also did the upgrade from PHP 7.4 to 8.3 and from Laravel 7 to 13.',
+      rol: 'Web developer on the Servibyte S.L. team (Cataliza Scholarship, June to December 2026). I redesigned the platform for the new version, eradicated the god controllers, debugged the code, wrote tests and added new features. I also did the upgrade from PHP 7.4 to 8.3 and from Laravel 7 to 13.',
       metricas: [
         { value: '189', label: 'automated tests' },
         { value: '601', label: 'assertions' },

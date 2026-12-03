@@ -70,7 +70,7 @@
   "about.title": "Sobre mí",
   "about.terminalTitle": "~/izan — whoami",
   "about.terminalFooter": "izan --role \"full-stack developer\"",
-  "about.p1": "Soy Técnico Superior en Desarrollo de Aplicaciones Web (DAW) y desarrollador Full Stack, con más de un año de experiencia práctica en Servibyte S.L. y autor en solitario de Between, un producto en producción con usuarios reales.",
+  "about.p1": "Soy Técnico Superior en Desarrollo de Aplicaciones Web (DAW) y desarrollador Full Stack, con más de un año de experiencia práctica entre Servibyte S.L. y la FULP, y autor en solitario de Between, un producto en producción con usuarios reales.",
   "about.p2": "Between lo diseñé, construí y desplegué en solitario, con mecánicas de juego, seguridad y políticas de privacidad incluidas: aislamiento por pareja con Row Level Security, más de 800 tests unitarios y 185 migraciones SQL. Trabajo con la IA como herramienta de ingeniería: escribo la especificación primero, dirijo la implementación y reviso cada pieza antes de publicarla.",
   "about.p3": "En GestiCAB V4 hice lo contrario: heredar código ajeno, ordenarlo y actualizarlo de PHP 7.4 a 8.3 y de Laravel 7 a 13 con 189 tests en verde. Busco un equipo donde se revise el trabajo de los demás y se discutan las decisiones.",
   "about.value1": "Especificaciones y ADRs",

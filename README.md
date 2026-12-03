@@ -163,7 +163,7 @@ Esto valida que el proyecto instala correctamente sus dependencias, supera los t
 | Nombre | Izan Carlo Celis Afonso |
 | Rol | Desarrollador Web Full Stack |
 | Formación | Técnico Superior en Desarrollo de Aplicaciones Web, CIFP Villa de Agüimes |
-| Experiencia | Servibyte S.L., beca Cataliza y prácticas FP Dual |
+| Experiencia | FULP (YEI), Servibyte S.L. (beca Cataliza y prácticas FP Dual) |
 | Email | [izanwork2@gmail.com](mailto:izanwork2@gmail.com) |
 | GitHub | [github.com/IzanKing2](https://github.com/IzanKing2) |
 
