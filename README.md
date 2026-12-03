@@ -70,8 +70,6 @@ El objetivo del proyecto es transmitir criterio técnico, sensibilidad por el di
 | Proyecto | Descripción | Stack |
 | --- | --- | --- |
 | GeekZone - E-commerce | Marketplace de coleccionables con catálogo, carrito, favoritos, panel admin y API REST documentada con Swagger. | Laravel, PHP, MySQL, Docker, Nginx, JWT, Swagger |
-| Hybrid Furniture Store | Arquitectura orientada a servicios con APIs independientes y tienda principal desacoplada. | Laravel, PHP, MySQL, API REST, SOA |
-| Notes REST API | API REST con Java y Spring Boot para gestión de usuarios y notas, validaciones, excepciones globales y tests. | Java, Spring Boot, MySQL, JUnit, Mockito, Postman |
 
 ## Estructura Del Proyecto
 

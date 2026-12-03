@@ -6,9 +6,7 @@ export type ProjectDetailId =
   | 'betweengame'
   | 'gesticab'
   | 'saborsemanal'
-  | 'geekzone'
-  | 'hybrid-furniture'
-  | 'notes-api';
+  | 'geekzone';
 
 export type ProjectKind = 'product' | 'professional' | 'academic';
 
@@ -65,16 +63,6 @@ export const projectDetailsBase: Record<ProjectDetailId, ProjectDetailBase> = {
     kind: 'academic',
     github: 'https://github.com/IzanKing2/geekzone-ecommerce',
     stack: ['Laravel', 'PHP 8.2', 'MySQL 8.0', 'JWT', 'Blade', 'JavaScript', 'Nginx', 'Docker', 'Swagger'],
-  },
-  'hybrid-furniture': {
-    kind: 'academic',
-    github: 'https://github.com/IzanKing2/03-tienda-muebles-hibrido',
-    stack: ['PHP 8.3', 'Laravel', 'Composer', 'API REST'],
-  },
-  'notes-api': {
-    kind: 'academic',
-    github: 'https://github.com/IzanKing2/API-Notas',
-    stack: ['Java 17', 'Spring Boot 3.5', 'MySQL', 'Hibernate / JPA', 'Lombok', 'JUnit 5', 'Mockito', 'Postman'],
   },
 };
 
@@ -233,55 +221,6 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
         'Documentación completa: memoria del proyecto, diagrama E/R, diagrama UML de clases y script SQL de la base de datos.',
       ],
     },
-    'hybrid-furniture': {
-      titulo: 'Tienda de muebles híbrida',
-      subtitulo: 'Arquitectura orientada a servicios',
-      resumen:
-        'Tres proyectos Laravel independientes: api_muebles (catálogo e inventario), api_usuarios (registro, autenticación y perfiles) y tienda_principal, el frontend que consume ambas APIs.',
-      rol: 'Proyecto académico para practicar una arquitectura orientada a servicios.',
-      metricas: [],
-      decisiones: [
-        {
-          title: 'Separación de responsabilidades',
-          text: 'Cada API gestiona un único dominio, así el código de muebles no interfiere con el de usuarios.',
-        },
-        {
-          title: 'Escalado independiente',
-          text: 'Si el catálogo recibe mucho tráfico y pocas personas se registran, solo hay que escalar api_muebles.',
-        },
-        {
-          title: 'Tolerancia a fallos',
-          text: 'Si la API de usuarios cae, el catálogo sigue disponible en la tienda, aunque no se pueda iniciar sesión ni comprar.',
-        },
-      ],
-      calidad: [],
-    },
-    'notes-api': {
-      titulo: 'API REST de notas',
-      subtitulo: 'Servicio backend en Java',
-      resumen:
-        'API REST en Java y Spring Boot para gestionar usuarios y sus notas con una relación 1:N, persistida en MySQL con JPA.',
-      rol: 'Proyecto de práctica de backend en Java.',
-      metricas: [],
-      decisiones: [
-        {
-          title: 'Arquitectura por capas',
-          text: 'Controladores, servicios, repositorios y modelo, cada uno con una única responsabilidad.',
-        },
-        {
-          title: 'CRUD reutilizable',
-          text: 'Servicios basados en una clase base genérica (AbstractCrudService) para no repetir el CRUD en cada entidad.',
-        },
-        {
-          title: 'Validación y errores',
-          text: 'Jakarta Validation en la entrada y un manejador global de excepciones para respuestas de error coherentes.',
-        },
-      ],
-      calidad: [
-        'Pruebas unitarias y de integración con JUnit 5 y Mockito.',
-        'Colección de Postman con las peticiones de cada endpoint.',
-      ],
-    },
   },
   en: {
     betweengame: {
@@ -434,55 +373,6 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
         },
       ],
       calidad: ['Full documentation: project report, E/R diagram, UML class diagram and database SQL script.'],
-    },
-    'hybrid-furniture': {
-      titulo: 'Hybrid Furniture Store',
-      subtitulo: 'Service-oriented architecture',
-      resumen:
-        'Three independent Laravel projects: api_muebles (catalog and inventory), api_usuarios (registration, authentication and profiles) and tienda_principal, the frontend that consumes both APIs.',
-      rol: 'Academic project to practise a service-oriented architecture.',
-      metricas: [],
-      decisiones: [
-        {
-          title: 'Separation of concerns',
-          text: 'Each API owns a single domain, so furniture code does not interfere with user code.',
-        },
-        {
-          title: 'Independent scaling',
-          text: 'If the catalog gets a lot of traffic and few people sign up, only api_muebles needs to scale.',
-        },
-        {
-          title: 'Fault tolerance',
-          text: 'If the users API goes down, the catalog stays available in the storefront, although nobody can log in or buy.',
-        },
-      ],
-      calidad: [],
-    },
-    'notes-api': {
-      titulo: 'Notes REST API',
-      subtitulo: 'Java backend service',
-      resumen:
-        'A REST API in Java and Spring Boot to manage users and their notes with a 1:N relationship, persisted in MySQL with JPA.',
-      rol: 'Java backend practice project.',
-      metricas: [],
-      decisiones: [
-        {
-          title: 'Layered architecture',
-          text: 'Controllers, services, repositories and model, each with a single responsibility.',
-        },
-        {
-          title: 'Reusable CRUD',
-          text: 'Services built on a generic base class (AbstractCrudService) so CRUD is not repeated per entity.',
-        },
-        {
-          title: 'Validation and errors',
-          text: 'Jakarta Validation on input and a global exception handler for consistent error responses.',
-        },
-      ],
-      calidad: [
-        'Unit and integration tests with JUnit 5 and Mockito.',
-        'A Postman collection with the requests for every endpoint.',
-      ],
     },
   },
 };

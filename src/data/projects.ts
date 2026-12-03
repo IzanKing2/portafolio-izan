@@ -4,7 +4,7 @@ import betweengamePreview from '../assets/betweengame-preview.png';
 
 export type PreviewVariant = 'grid' | 'list' | 'api' | 'mobile';
 
-export type ProjectId = 'betweengame' | 'saborsemanal' | 'geekzone' | 'hybrid-furniture' | 'notes-api';
+export type ProjectId = 'betweengame' | 'saborsemanal' | 'geekzone';
 
 interface ProjectBase {
   stack: string[];
@@ -51,20 +51,6 @@ export const projectsBase: Record<ProjectId, ProjectBase> = {
     preview: 'grid',
     addressBar: 'geekzone.local',
   },
-  'hybrid-furniture': {
-    stack: ['Laravel', 'PHP', 'MySQL', 'API REST', 'SOA Architecture'],
-    github: 'https://github.com/IzanKing2/03-tienda-muebles-hibrido',
-    destacado: false,
-    preview: 'list',
-    addressBar: 'muebles.local',
-  },
-  'notes-api': {
-    stack: ['Java', 'Spring Boot', 'MySQL', 'JUnit', 'Mockito', 'Postman'],
-    github: 'https://github.com/IzanKing2/API-Notas',
-    destacado: false,
-    preview: 'api',
-    addressBar: 'GET /api/notes',
-  },
 };
 
 /**
@@ -107,18 +93,6 @@ export const projectsI18n: Record<Locale, Record<ProjectId, ProjectTranslations>
       descripcion:
         'Intermodular 2nd-year DAW project built by a team of three: a collectibles marketplace with catalog, cart, favorites and an admin panel, backed by a JWT REST API documented with Swagger, reCAPTCHA, and a Docker + Nginx setup.',
     },
-    'hybrid-furniture': {
-      titulo: 'Hybrid Furniture Store',
-      subtitulo: 'Service-oriented architecture',
-      descripcion:
-        'Three independent Laravel services — Products API, Users API and the storefront that consumes them — designed around decoupling and independent scaling.',
-    },
-    'notes-api': {
-      titulo: 'Notes REST API',
-      subtitulo: 'Java backend service',
-      descripcion:
-        'Spring Boot REST API for users and notes with 1:N relationships, Jakarta validation, global exception handling, JUnit and Mockito coverage, and a Postman collection.',
-    },
   },
   es: {
     betweengame: {
@@ -138,18 +112,6 @@ export const projectsI18n: Record<Locale, Record<ProjectId, ProjectTranslations>
       subtitulo: 'Plataforma de e-commerce',
       descripcion:
         'Proyecto intermodular de 2º DAW hecho en un equipo de tres: marketplace de coleccionables con catálogo, carrito, favoritos y panel de administración, respaldado por una API REST con JWT documentada con Swagger, reCAPTCHA y un entorno Docker + Nginx.',
-    },
-    'hybrid-furniture': {
-      titulo: 'Tienda de muebles híbrida',
-      subtitulo: 'Arquitectura orientada a servicios',
-      descripcion:
-        'Tres servicios Laravel independientes — API de productos, API de usuarios y la tienda que los consume — diseñados en torno al desacoplamiento y el escalado independiente.',
-    },
-    'notes-api': {
-      titulo: 'API REST de notas',
-      subtitulo: 'Servicio backend en Java',
-      descripcion:
-        'API REST en Spring Boot para usuarios y notas con relaciones 1:N, validación con Jakarta, manejo global de excepciones, cobertura con JUnit y Mockito, y una colección de Postman.',
     },
   },
 };
