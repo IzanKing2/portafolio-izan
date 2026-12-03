@@ -1,5 +1,6 @@
 import type { Locale } from '../i18n/config';
 import { mergeLocalized } from '../i18n/utils';
+import { betweenMedia, type ProjectMedia } from './betweenMedia';
 
 /** Order here is the order on the technical write-ups page. */
 export type ProjectDetailId =
@@ -15,6 +16,10 @@ interface ProjectDetailBase {
   stack: string[];
   demo?: string;
   github?: string;
+  /** Real captures shown on the write-up (videos first, then stills). */
+  media?: ProjectMedia;
+  /** Show the architecture diagram of Between. */
+  architecture?: boolean;
 }
 
 interface Metric {
@@ -32,6 +37,10 @@ interface ProjectDetailTranslations {
   subtitulo: string;
   resumen: string;
   rol: string;
+  /** The problem the project had to solve. */
+  reto?: string;
+  /** One caption per media item, videos first then gallery. */
+  mediaCaptions?: string[];
   metricas: Metric[];
   decisiones: Decision[];
   calidad: string[];
@@ -45,6 +54,8 @@ export const projectDetailsBase: Record<ProjectDetailId, ProjectDetailBase> = {
   betweengame: {
     kind: 'product',
     demo: 'https://betweengame.com',
+    media: betweenMedia,
+    architecture: true,
     stack: [
       'Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui', 'Supabase', 'PostgreSQL', 'RLS',
       'pg_cron', 'Edge Functions', 'Web Push', 'PWA', 'Stripe', 'Vitest', 'Playwright', 'Vercel',
@@ -74,10 +85,12 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
       resumen:
         'Juego privado y persistente para parejas, instalable como PWA: retos, misiones diarias y semanales, minijuegos en tiempo real y a distancia, partidas asíncronas, recompensas, logros y rachas. Está en producción con usuarios reales.',
       rol: 'Autor único de todo el producto: especificación, diseño, código, despliegue, aspectos legales y marketing.',
+      reto: 'Que dos personas jueguen a algo íntimo en sus móviles sin que ninguna pueda ver lo que la otra no quiere compartir: el consentimiento tenía que ser una regla del sistema y no un aviso, y todo tenía que sentirse sincronizado en tiempo real, también con la app en segundo plano.',
+      mediaCaptions: ['La ruleta, sincronizada en tiempo real entre los dos móviles', 'Modo Noche: un arco guiado con un pacto privado por partida', 'La ruleta con sus categorías y el nivel de intensidad', 'Límites de consentimiento privados: sí, quizás o no', 'La pregunta del día', 'Misiones diarias, semanales y secretas', 'La Bóveda: recompensas y meta compartida'],
       metricas: [
         { value: '800+', label: 'tests unitarios' },
         { value: '25', label: 'tests e2e' },
-        { value: '185', label: 'migraciones SQL' },
+        { value: '190', label: 'migraciones SQL' },
         { value: '13', label: 'ADRs' },
       ],
       decisiones: [
@@ -92,6 +105,14 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
         {
           title: 'Tiempo real y partidas asíncronas',
           text: 'Supabase Realtime sincroniza los dos móviles, y las partidas «sin prisa» funcionan de forma asíncrona.',
+        },
+        {
+          title: 'Azar validado en el servidor',
+          text: 'La ruleta y las rondas se deciden o validan en funciones SQL que bloquean la fila y comprueban turno, fase y pareja, así que una acción duplicada o simultánea no corrompe la partida.',
+        },
+        {
+          title: 'Bilingüe de verdad',
+          text: 'App, contenido, avisos y correos siguen el idioma de cada persona. El contenido en SQL lleva su versión en inglés en la misma migración y un test falla si las claves de los dos idiomas difieren.',
         },
         {
           title: 'Notificaciones sin filtrar datos',
@@ -112,7 +133,7 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
       ],
       calidad: [
         'Más de 800 tests unitarios con Vitest y 25 tests e2e con Playwright.',
-        '53 scripts de integración SQL que prueban RLS actuando como cada miembro de la pareja y como un extraño.',
+        '55 scripts de integración SQL que prueban RLS actuando como cada miembro de la pareja y como un extraño.',
         'Spec de producto de más de 100 secciones, 26 specs técnicas por servicio y 13 ADRs para las decisiones transversales.',
       ],
     },
@@ -229,10 +250,12 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
       resumen:
         'A private, persistent game for couples, installable as a PWA: challenges, daily and weekly missions, real-time and long-distance minigames, asynchronous matches, rewards, achievements and streaks. Live with real users.',
       rol: 'Sole author of the whole product: specification, design, code, deployment, legal and marketing.',
+      reto: 'Let two people play something intimate on their phones without either seeing what the other does not want to share: consent had to be a rule of the system, not a notice, and everything had to feel synchronised in real time, even with the app in the background.',
+      mediaCaptions: ['The roulette, synchronised in real time across both phones', 'Night Mode: a guided arc with a private pact per game', 'The roulette with its categories and intensity level', 'Private consent limits: yes, maybe or no', 'The daily question', 'Daily, weekly and secret missions', 'The Vault: rewards and a shared goal'],
       metricas: [
         { value: '800+', label: 'unit tests' },
         { value: '25', label: 'e2e tests' },
-        { value: '185', label: 'SQL migrations' },
+        { value: '190', label: 'SQL migrations' },
         { value: '13', label: 'ADRs' },
       ],
       decisiones: [
@@ -247,6 +270,14 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
         {
           title: 'Real time and asynchronous matches',
           text: 'Supabase Realtime keeps both phones in sync, and "no rush" matches work asynchronously.',
+        },
+        {
+          title: 'Randomness validated on the server',
+          text: 'The roulette and the rounds are decided or validated in SQL functions that lock the row and check turn, phase and couple, so a duplicate or simultaneous action cannot corrupt a game.',
+        },
+        {
+          title: 'Truly bilingual',
+          text: "App, content, notifications and emails follow each person's language. SQL content ships its English version in the same migration and a test fails if the keys of the two languages differ.",
         },
         {
           title: 'Notifications that do not leak data',
@@ -267,7 +298,7 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
       ],
       calidad: [
         '800+ unit tests with Vitest and 25 e2e tests with Playwright.',
-        '53 SQL integration scripts that test RLS acting as each member of the couple and as a stranger.',
+        '55 SQL integration scripts that test RLS acting as each member of the couple and as a stranger.',
         'A 100+ section product spec, 26 technical specs per service and 13 ADRs for cross-cutting decisions.',
       ],
     },

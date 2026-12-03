@@ -79,7 +79,7 @@ export const projectsI18n: Record<Locale, Record<ProjectId, ProjectTranslations>
       titulo: 'Between',
       subtitulo: 'Private game for couples — live product',
       descripcion:
-        'A complete product designed, built and shipped solo: a PWA with challenges, daily and weekly missions, real-time and long-distance minigames, streaks and achievements. Privacy is structural — per-couple isolation with Row Level Security and consent enforced in the content-selection engine — backed by 800+ unit tests and 185 SQL migrations. Live with real users.',
+        'A complete product designed, built and shipped solo: a PWA with challenges, daily and weekly missions, real-time and long-distance minigames, streaks and achievements. Privacy is structural — per-couple isolation with Row Level Security and consent enforced in the content-selection engine — backed by 800+ unit tests and 190 SQL migrations. Live with real users.',
     },
     saborsemanal: {
       titulo: 'SaborSemanal',
@@ -99,7 +99,7 @@ export const projectsI18n: Record<Locale, Record<ProjectId, ProjectTranslations>
       titulo: 'Between',
       subtitulo: 'Juego privado para parejas — producto en producción',
       descripcion:
-        'Producto completo diseñado, construido y desplegado en solitario: una PWA con retos, misiones diarias y semanales, minijuegos en tiempo real y a distancia, rachas y logros. La privacidad es estructural — aislamiento por pareja con Row Level Security y consentimiento aplicado en el motor de selección de contenido — respaldada por más de 800 tests unitarios y 185 migraciones SQL. En producción con usuarios reales.',
+        'Producto completo diseñado, construido y desplegado en solitario: una PWA con retos, misiones diarias y semanales, minijuegos en tiempo real y a distancia, rachas y logros. La privacidad es estructural — aislamiento por pareja con Row Level Security y consentimiento aplicado en el motor de selección de contenido — respaldada por más de 800 tests unitarios y 190 migraciones SQL. En producción con usuarios reales.',
     },
     saborsemanal: {
       titulo: 'SaborSemanal',

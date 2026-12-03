@@ -8,7 +8,7 @@ import { useTranslation } from '../i18n/I18nProvider'
 /** Headline figures, taken from the Between and GestiCAB write-ups. */
 const proof = [
   { value: '800+', label: 'hero.proof1' },
-  { value: '185', label: 'hero.proof2' },
+  { value: '190', label: 'hero.proof2' },
   { value: '189', label: 'hero.proof3' },
 ] as const
 

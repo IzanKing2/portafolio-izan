@@ -56,6 +56,9 @@ describe('data translation parity', () => {
       expect(projectDetailsI18n.en[id].decisiones.length, id + ' decisions').toBe(projectDetailsI18n.es[id].decisiones.length);
       expect(projectDetailsI18n.en[id].metricas.length, id + ' metrics').toBe(projectDetailsI18n.es[id].metricas.length);
       expect(projectDetailsI18n.en[id].calidad.length, id + ' quality').toBe(projectDetailsI18n.es[id].calidad.length);
+      expect(projectDetailsI18n.en[id].mediaCaptions?.length, id + ' captions').toBe(projectDetailsI18n.es[id].mediaCaptions?.length);
+      const media = projectDetailsBase[id].media;
+      if (media) expect(projectDetailsI18n.es[id].mediaCaptions?.length, id + ' captions vs media').toBe(media.videos.length + media.gallery.length);
     }
   });
 });

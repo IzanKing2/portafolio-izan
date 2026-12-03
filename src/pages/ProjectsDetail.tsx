@@ -5,6 +5,8 @@ import { FaGithub } from 'react-icons/fa'
 import CustomCursor from '../components/CustomCursor'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import LoopVideo from '../components/LoopVideo'
+import BetweenArchitecture from '../components/BetweenArchitecture'
 import SEO from '../components/SEO'
 import { I18nProvider, useTranslation } from '../i18n/I18nProvider'
 import { isLocale, defaultLocale } from '../i18n/config'
@@ -95,6 +97,36 @@ function ProjectsDetailContent() {
                   </div>
                 )}
 
+                {p.media && (
+                  <section className={styles.block} aria-label={t('details.media')}>
+                    <h3 className={styles.label}>{t('details.media')}</h3>
+                    <div className={styles.media}>
+                      {p.media.videos.map((v, i) => (
+                        <figure key={v.src} className={styles.shot}>
+                          <LoopVideo src={v.src} poster={v.poster} label={p.mediaCaptions?.[i] ?? p.titulo} />
+                          <figcaption>{p.mediaCaptions?.[i]}</figcaption>
+                        </figure>
+                      ))}
+                      {p.media.gallery.map((src, i) => {
+                        const caption = p.mediaCaptions?.[p.media!.videos.length + i]
+                        return (
+                          <figure key={src} className={styles.shot}>
+                            <img src={src} alt={caption ?? p.titulo} loading="lazy" decoding="async" />
+                            <figcaption>{caption}</figcaption>
+                          </figure>
+                        )
+                      })}
+                    </div>
+                  </section>
+                )}
+
+                {p.reto && (
+                  <section className={styles.block}>
+                    <h3 className={styles.label}>{t('details.challenge')}</h3>
+                    <p className={styles.text}>{p.reto}</p>
+                  </section>
+                )}
+
                 <div className={styles.lead}>
                   <div>
                     <h3 className={styles.label}>{t('details.summary')}</h3>
@@ -115,6 +147,13 @@ function ProjectsDetailContent() {
                       </div>
                     ))}
                   </div>
+                )}
+
+                {p.architecture && (
+                  <section className={styles.block}>
+                    <h3 className={styles.label}>{t('details.architecture')}</h3>
+                    <BetweenArchitecture />
+                  </section>
                 )}
 
                 <section className={styles.block}>
