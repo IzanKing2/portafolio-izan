@@ -1,6 +1,7 @@
 import type { Locale } from '../i18n/config';
 import { mergeLocalized } from '../i18n/utils';
 import { betweenMedia, type ProjectMedia } from './betweenMedia';
+import { geekzoneMedia } from './geekzoneMedia';
 
 /** Order here is the order on the technical write-ups page. */
 export type ProjectDetailId =
@@ -70,13 +71,17 @@ export const projectDetailsBase: Record<ProjectDetailId, ProjectDetailBase> = {
   },
   saborsemanal: {
     kind: 'product',
-    demo: 'https://saborsemanal.vercel.app/',
+    github: 'https://github.com/IzanKing2/saborsemanal',
     stack: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'pgTAP', 'PWA'],
   },
   geekzone: {
     kind: 'academic',
     github: 'https://github.com/IzanKing2/geekzone-ecommerce',
-    stack: ['Laravel', 'PHP 8.2', 'MySQL 8.0', 'JWT', 'Blade', 'JavaScript', 'Nginx', 'Docker', 'Swagger'],
+    media: geekzoneMedia,
+    stack: [
+      'Laravel 12', 'PHP 8.4', 'MySQL 8.0', 'JWT', 'Blade', 'JavaScript', 'PHPUnit', 'GitHub Actions',
+      'Nginx', 'Docker', 'Swagger',
+    ],
   },
 };
 
@@ -218,31 +223,69 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
     },
     geekzone: {
       titulo: 'GeekZone',
-      subtitulo: 'Plataforma de e-commerce',
+      subtitulo: 'E-commerce de coleccionables — API REST, panel admin y seguridad',
       resumen:
-        'E-commerce de coleccionables de Marvel, Stray Kids y fútbol, con catálogo, carrito, favoritos y panel de administración, respaldado por una API REST documentada.',
-      rol: 'Proyecto intermodular de 2º DAW (curso 2025/2026) hecho en un equipo de tres personas.',
-      metricas: [],
+        'E-commerce de coleccionables de Marvel, Stray Kids y fútbol: catálogo con filtros, carrito persistente, favoritos, pedidos con control de stock y un panel de administración con dashboard de ventas y gestión de pedidos, sobre una API REST con JWT documentada con Swagger.',
+      rol: 'Nació como proyecto intermodular de 2º DAW (curso 2025/2026), hecho en un equipo de tres. Después lo amplié yo en solitario: auditoría de seguridad, corrección de los fallos que encontré, gestión de pedidos, tests y CI.',
+      reto: 'Convertir un proyecto académico en algo defendible ante un revisor técnico. La primera versión funcionaba, pero las páginas de administración estaban abiertas y mostraban datos de clientes, el reCAPTCHA solo se comprobaba en el navegador y el token vivía en el almacenamiento local. Había que cerrarlo sin romper nada y con tests que lo demostraran.',
+      mediaCaptions: [
+        'Catálogo con filtros por categoría, precio y estado',
+        'Ficha de producto',
+        'Carrito persistente en base de datos',
+        'Dashboard de administración: ventas por categoría, ingresos y estado de los pedidos',
+        'Gestión de productos en el panel de administración',
+      ],
+      metricas: [
+        { value: '98', label: 'tests automáticos' },
+        { value: '361', label: 'verificaciones' },
+        { value: '62 → 0', label: 'avisos de seguridad' },
+        { value: '30', label: 'endpoints REST' },
+      ],
       decisiones: [
         {
-          title: 'API REST con autenticación JWT',
-          text: 'Autenticación con JWT mediante php-open-source-saver/jwt-auth.',
+          title: 'Panel de administración protegido en el servidor',
+          text: 'Las páginas /admin eran públicas y mostraban métricas y datos de clientes. Ahora las protege un middleware que valida el JWT desde una cookie HttpOnly y exige rol de administrador: sin sesión redirige al login y sin rol responde 403. El token de esa cookie no es accesible desde JavaScript.',
         },
         {
-          title: 'API documentada',
-          text: 'Documentación interactiva con Swagger UI generada con l5-swagger.',
+          title: 'reCAPTCHA verificado en el servidor',
+          text: 'Antes solo se comprobaba en el navegador, así que se saltaba llamando a la API directamente. Login y registro validan ahora el token contra Google; sin clave configurada se desactiva en local para poder desarrollar.',
         },
         {
-          title: 'Entorno reproducible',
-          text: 'Docker Compose con Nginx, PHP 8.2 y MySQL 8.0 para levantar el proyecto con un comando.',
+          title: 'Pedidos transaccionales y stock coherente',
+          text: 'Crear un pedido bloquea las filas de producto (lockForUpdate) dentro de una transacción. El administrador cambia el estado del pedido desde el panel; cancelar devuelve el stock una sola vez, y entregado y cancelado son estados finales.',
         },
         {
-          title: 'Seguridad adicional',
-          text: 'Google reCAPTCHA v2 en el login y el registro.',
+          title: 'Un único formato de respuesta',
+          text: 'Toda la API responde con { success, message, data, errors }, incluidos los errores 401, 403 y 422 de los middlewares. Frontend y tests dependen de un solo contrato, y un test lo verifica.',
+        },
+        {
+          title: 'XSS y subida de archivos',
+          text: 'Escapado de HTML en las plantillas del cliente que usan innerHTML. La subida de imágenes es solo para administradores, rechaza SVG y guarda con nombres UUID.',
+        },
+        {
+          title: 'Errores sin fugas de información',
+          text: 'Las excepciones se registran en el log y ya no se devuelven al cliente, salvo con APP_DEBUG activo.',
+        },
+        {
+          title: 'Cuentas y sesiones',
+          text: 'Contraseña mínima de 8 caracteres, nombre de usuario único y un logout que invalida el token JWT en el servidor.',
+        },
+        {
+          title: 'Dependencias auditadas',
+          text: 'composer audit pasó de 62 avisos en 12 paquetes a ninguno al actualizar dentro de las restricciones de versión, y se retiró Sanctum, que no se usaba.',
+        },
+        {
+          title: 'Entorno reproducible y API documentada',
+          text: 'Docker Compose con Nginx, PHP-FPM, MySQL 8 y phpMyAdmin, y Swagger UI generada con l5-swagger.',
         },
       ],
       calidad: [
-        'Documentación completa: memoria del proyecto, diagrama E/R, diagrama UML de clases y script SQL de la base de datos.',
+        '98 tests de feature con 361 verificaciones (PHPUnit): autenticación, carrito, pedidos, favoritos, perfil, administración y contrato de la API.',
+        'Tests de los fallos corregidos: /admin sin sesión y con rol de usuario, subida de imágenes, invalidación del token y pedidos cancelados fuera de las estadísticas.',
+        'Integración continua con GitHub Actions: instala dependencias y ejecuta la suite en cada push.',
+        'Imágenes optimizadas de 20 MB a 2,7 MB y diseño adaptable en carrito, login y registro.',
+        'Documentación: memoria del proyecto, diagramas E/R y UML, script SQL y capturas en el README.',
+        'Estado: se ejecuta en local con Docker; el pago es simulado (sin pasarela) y no está desplegado.',
       ],
     },
   },
@@ -383,30 +426,70 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
     },
     geekzone: {
       titulo: 'GeekZone',
-      subtitulo: 'E-commerce platform',
+      subtitulo: 'Collectibles e-commerce — REST API, admin panel and security',
       resumen:
-        'A collectibles e-commerce site for Marvel, Stray Kids and football, with catalog, cart, favorites and an admin panel, backed by a documented REST API.',
-      rol: 'Intermodular 2nd-year DAW project (2025/2026 course) built by a team of three.',
-      metricas: [],
+        'A collectibles e-commerce site for Marvel, Stray Kids and football: a filterable catalog, a persistent cart, favorites, orders with stock control and an admin panel with a sales dashboard and order management, on a JWT REST API documented with Swagger.',
+      rol: 'It started as an intermodular 2nd-year DAW project (2025/2026 course) built by a team of three. I then extended it on my own: a security audit, fixes for the problems I found, order management, tests and CI.',
+      reto: 'Turn a school project into something that holds up in front of a technical reviewer. The first version worked, but the admin pages were open and showed customer data, reCAPTCHA was only checked in the browser and the token lived in local storage. It had to be closed without breaking anything and with tests that prove it.',
+      mediaCaptions: [
+        'Catalog filtered by category, price and status',
+        'Product page',
+        'Cart persisted in the database',
+        'Admin dashboard: sales by category, revenue and order status',
+        'Product management in the admin panel',
+      ],
+      metricas: [
+        { value: '98', label: 'automated tests' },
+        { value: '361', label: 'assertions' },
+        { value: '62 → 0', label: 'security advisories' },
+        { value: '30', label: 'REST endpoints' },
+      ],
       decisiones: [
         {
-          title: 'REST API with JWT authentication',
-          text: 'JWT authentication through php-open-source-saver/jwt-auth.',
+          title: 'Admin panel protected on the server',
+          text: 'The /admin pages were public and showed metrics and customer data. A middleware now protects them by validating the JWT from an HttpOnly cookie and requiring the admin role: no session redirects to login and the wrong role gets a 403. JavaScript cannot read the token in that cookie.',
         },
         {
-          title: 'Documented API',
-          text: 'Interactive documentation with Swagger UI generated with l5-swagger.',
+          title: 'reCAPTCHA verified on the server',
+          text: 'It used to be checked only in the browser, so calling the API directly bypassed it. Login and registration now validate the token against Google; with no key configured it is switched off locally so development stays easy.',
         },
         {
-          title: 'Reproducible environment',
-          text: 'Docker Compose with Nginx, PHP 8.2 and MySQL 8.0 to bring the project up with one command.',
+          title: 'Transactional orders and consistent stock',
+          text: 'Creating an order locks the product rows (lockForUpdate) inside a transaction. The admin changes the order status from the panel; cancelling returns the stock exactly once, and delivered and cancelled are final states.',
         },
         {
-          title: 'Extra security',
-          text: 'Google reCAPTCHA v2 on login and registration.',
+          title: 'A single response format',
+          text: 'Every API response is { success, message, data, errors }, including the 401, 403 and 422 errors from the middlewares. Frontend and tests rely on one contract, and a test checks it.',
+        },
+        {
+          title: 'XSS and file uploads',
+          text: 'HTML is escaped in the client templates that use innerHTML. Image upload is admin-only, rejects SVG and stores files under UUID names.',
+        },
+        {
+          title: 'Errors without information leaks',
+          text: 'Exceptions are logged and no longer returned to the client, except with APP_DEBUG on.',
+        },
+        {
+          title: 'Accounts and sessions',
+          text: 'Minimum password length of 8, unique usernames, and a logout that invalidates the JWT on the server.',
+        },
+        {
+          title: 'Audited dependencies',
+          text: 'composer audit went from 62 advisories across 12 packages to none by updating within the version constraints, and Sanctum, which was unused, was removed.',
+        },
+        {
+          title: 'Reproducible environment and documented API',
+          text: 'Docker Compose with Nginx, PHP-FPM, MySQL 8 and phpMyAdmin, and Swagger UI generated with l5-swagger.',
         },
       ],
-      calidad: ['Full documentation: project report, E/R diagram, UML class diagram and database SQL script.'],
+      calidad: [
+        '98 feature tests with 361 assertions (PHPUnit): authentication, cart, orders, favorites, profile, administration and the API contract.',
+        'Tests for the fixed problems: /admin with no session and with a user role, image upload, token invalidation and cancelled orders left out of the statistics.',
+        'Continuous integration with GitHub Actions: installs dependencies and runs the suite on every push.',
+        'Images optimised from 20 MB to 2.7 MB and a responsive layout on cart, login and registration.',
+        'Documentation: project report, E/R and UML diagrams, SQL script and screenshots in the README.',
+        'Status: runs locally with Docker; payment is simulated (no gateway) and it is not deployed.',
+      ],
     },
   },
 };

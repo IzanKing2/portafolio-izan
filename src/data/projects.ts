@@ -39,10 +39,10 @@ export const projectsBase: Record<ProjectId, ProjectBase> = {
   },
   saborsemanal: {
     stack: ['React', 'Next.js', 'Supabase', 'PostgreSQL', 'TailwindCSS', 'PWA'],
-    demo: 'https://saborsemanal.vercel.app/',
+    github: 'https://github.com/IzanKing2/saborsemanal',
     destacado: true,
     preview: 'grid',
-    addressBar: 'saborsemanal.vercel.app',
+    addressBar: 'github.com/IzanKing2/saborsemanal',
   },
   geekzone: {
     stack: ['Laravel', 'PHP', 'MySQL', 'Docker', 'Nginx', 'JWT', 'Swagger'],
@@ -91,7 +91,7 @@ export const projectsI18n: Record<Locale, Record<ProjectId, ProjectTranslations>
       titulo: 'GeekZone',
       subtitulo: 'E-commerce platform',
       descripcion:
-        'Intermodular 2nd-year DAW project built by a team of three: a collectibles marketplace with catalog, cart, favorites and an admin panel, backed by a JWT REST API documented with Swagger, reCAPTCHA, and a Docker + Nginx setup.',
+        'Intermodular 2nd-year DAW project built by a team of three, then extended solo: a collectibles store with catalog, cart, favorites, orders with stock control and an admin panel, on a JWT REST API documented with Swagger. I audited and hardened it (server-side admin protection and reCAPTCHA, XSS fixes, 62 → 0 dependency advisories) and backed it with 98 tests and CI.',
     },
   },
   es: {
@@ -111,7 +111,7 @@ export const projectsI18n: Record<Locale, Record<ProjectId, ProjectTranslations>
       titulo: 'GeekZone',
       subtitulo: 'Plataforma de e-commerce',
       descripcion:
-        'Proyecto intermodular de 2º DAW hecho en un equipo de tres: marketplace de coleccionables con catálogo, carrito, favoritos y panel de administración, respaldado por una API REST con JWT documentada con Swagger, reCAPTCHA y un entorno Docker + Nginx.',
+        'Proyecto intermodular de 2º DAW hecho en un equipo de tres y ampliado después en solitario: tienda de coleccionables con catálogo, carrito, favoritos, pedidos con control de stock y panel de administración, sobre una API REST con JWT documentada con Swagger. Lo audité y reforcé (protección del admin y reCAPTCHA en el servidor, arreglos de XSS, de 62 a 0 avisos en dependencias) y lo respaldé con 98 tests y CI.',
     },
   },
 };

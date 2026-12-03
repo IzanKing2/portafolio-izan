@@ -358,6 +358,14 @@
   gap: 0.8rem;
 }
 
+.mediaWide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+.mediaWide .shot img {
+  aspect-ratio: 16 / 10;
+}
+
 .shot {
   margin: 0;
 }

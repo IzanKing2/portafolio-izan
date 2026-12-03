@@ -14,6 +14,8 @@ export interface ProjectVideo {
 }
 
 export interface ProjectMedia {
+  /** Shape of the tiles: phone screens (default) or desktop captures. */
+  orientation?: 'portrait' | 'landscape';
   videos: ProjectVideo[];
   gallery: string[];
 }
