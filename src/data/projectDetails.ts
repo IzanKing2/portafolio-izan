@@ -20,6 +20,8 @@ interface ProjectDetailBase {
   media?: ProjectMedia;
   /** Show the architecture diagram of Between. */
   architecture?: boolean;
+  /** One-page PDF data sheet per locale, served from public/. */
+  pdf?: Record<Locale, string>;
 }
 
 interface Metric {
@@ -56,6 +58,7 @@ export const projectDetailsBase: Record<ProjectDetailId, ProjectDetailBase> = {
     demo: 'https://betweengame.com',
     media: betweenMedia,
     architecture: true,
+    pdf: { es: '/ficha-between-es.pdf', en: '/ficha-between-en.pdf' },
     stack: [
       'Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui', 'Supabase', 'PostgreSQL', 'RLS',
       'pg_cron', 'Edge Functions', 'Web Push', 'PWA', 'Stripe', 'Vitest', 'Playwright', 'Vercel',

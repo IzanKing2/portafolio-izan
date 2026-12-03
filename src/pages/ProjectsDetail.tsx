@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { FiArrowLeft, FiExternalLink } from 'react-icons/fi'
+import { FiArrowLeft, FiDownload, FiExternalLink } from 'react-icons/fi'
 import { FaGithub } from 'react-icons/fa'
 import CustomCursor from '../components/CustomCursor'
 import Navbar from '../components/Navbar'
@@ -82,11 +82,16 @@ function ProjectsDetailContent() {
                 <h2 className={styles.name}>{p.titulo}</h2>
                 <p className={styles.sub}>{p.subtitulo}</p>
 
-                {(p.demo || p.github) && (
+                {(p.demo || p.github || p.pdf) && (
                   <div className={styles.links}>
                     {p.demo && (
                       <a href={p.demo} target="_blank" rel="noopener noreferrer">
                         <FiExternalLink /> {t('projects.liveDemo')}
+                      </a>
+                    )}
+                    {p.pdf && (
+                      <a href={p.pdf[locale]} download>
+                        <FiDownload /> {t('details.downloadSheet')}
                       </a>
                     )}
                     {p.github && (
