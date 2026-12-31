@@ -16,6 +16,8 @@ export interface ProjectVideo {
 export interface ProjectMedia {
   videos: ProjectVideo[];
   gallery: string[];
+  /** Shape of the captures: phone (9:16, default) or desktop (16:10). */
+  layout?: 'phone' | 'desktop';
 }
 
 /**

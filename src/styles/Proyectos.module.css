@@ -60,7 +60,7 @@
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
-  transition: border-color 0.25s ease, color 0.25s ease;
+  transition: border-color 0.25s ease, color 0.25s ease, transform var(--dur-press) var(--ease-out);
 }
 
 .filterBtn:hover {
@@ -71,6 +71,10 @@
 .filterBtn:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+.filterBtn:active {
+  transform: scale(0.97);
 }
 
 .filterActive,
@@ -124,6 +128,7 @@
 /* No CSS transform transition here on purpose: Framer Motion animates the card's
    transform (layout moves, hover lift) and a CSS transition on it makes that lag. */
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   background-color: var(--color-surface);
@@ -136,6 +141,27 @@
 .card:hover {
   border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
   box-shadow: var(--shadow-card), 0 0 28px rgba(245, 196, 0, 0.1);
+}
+
+/* Light that follows the pointer; Proyectos.tsx writes --mx / --my. */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent) 13%, transparent),
+    transparent 70%
+  );
+  transition: opacity 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover::after {
+    opacity: 1;
+  }
 }
 
 .spanHero {
@@ -188,10 +214,22 @@
   transform: scale(1.04);
 }
 
+/* Same preview height on both half-width cards, screenshot or mockup. */
+.spanHalf:not(.flagship) .preview {
+  aspect-ratio: 16 / 9;
+}
+
+.spanHalf:not(.flagship) .image {
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transform-origin: top;
+}
+
 .flagshipTag {
   position: absolute;
   bottom: 0.85rem;
-  left: 0.85rem;
+  right: 0.85rem;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -322,6 +360,8 @@
 }
 
 .link {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;

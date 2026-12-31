@@ -1,10 +1,9 @@
-import { Fragment } from 'react'
 import { motion } from 'framer-motion'
 import styles from '../styles/Method.module.css'
 import { getMethodSteps } from '../data/method'
 import { useTranslation } from '../i18n/I18nProvider'
-
-const pipeline = ['spec', 'implement', 'verify', 'ship']
+import { reveal } from '../motion'
+import Pipeline from './Pipeline'
 
 function Method() {
   const { t, locale } = useTranslation()
@@ -18,14 +17,7 @@ function Method() {
           <h2 className={styles.title}>{t('method.title')}</h2>
           <p className={styles.intro}>{t('method.intro')}</p>
 
-          <div className={styles.pipe} aria-hidden="true">
-            {pipeline.map((step, i) => (
-              <Fragment key={step}>
-                <span className={styles.pipeNode}>{step}</span>
-                {i < pipeline.length - 1 && <span className={styles.pipeLine} />}
-              </Fragment>
-            ))}
-          </div>
+          <Pipeline />
         </div>
 
         <div className={styles.grid}>
@@ -33,10 +25,8 @@ function Method() {
             <motion.article
               key={step.id}
               className={styles.card}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.5, delay: i * 0.12 }}
+              {...reveal}
+              transition={{ ...reveal.transition, delay: i * 0.06 }}
             >
               <span className={styles.ghostIndex} aria-hidden="true">
                 {step.index}

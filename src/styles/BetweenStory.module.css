@@ -1,0 +1,212 @@
+.section {
+  padding: 6rem 2rem;
+}
+
+.track {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+  margin-bottom: 0.6rem;
+}
+
+.title {
+  max-width: 17ch;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--color-text);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.5rem 1.5rem;
+  margin-top: 2.5rem;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepTitle {
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.stepText {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin-top: 1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 24px;
+}
+
+.rail {
+  display: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--color-border-strong);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.link:hover {
+  color: var(--color-accent-text);
+  border-bottom-color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 4rem 1.25rem;
+  }
+}
+
+/* Pinned scene: steps on the left, one phone on the right that swaps captures. */
+@media (min-width: 961px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .section {
+    padding-block: 0;
+  }
+
+  .track {
+    height: 360vh;
+  }
+
+  .stage {
+    --phone-h: min(72vh, 680px);
+    --phone-w: calc(var(--phone-h) * 9 / 16);
+    --phone-right: 6rem;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    /* Clears the floating navbar. */
+    padding-top: 3rem;
+  }
+
+  .copy {
+    max-width: 520px;
+  }
+
+  .stepsWrap {
+    position: static;
+    display: grid;
+    grid-template-columns: 2px 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .rail {
+    display: block;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--color-border-strong);
+  }
+
+  .railFill {
+    display: block;
+    height: 100%;
+    background-color: var(--color-accent);
+    transform-origin: top;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 0;
+  }
+
+  .stepTitle {
+    color: var(--color-text-muted);
+    transition: color 300ms ease;
+  }
+
+  .stepActive .stepTitle {
+    color: var(--color-accent-text);
+  }
+
+  .stepText {
+    transition: color 300ms ease;
+  }
+
+  .stepActive .stepText {
+    color: var(--color-text);
+  }
+
+  .link {
+    margin-top: 2rem;
+  }
+
+  /* Bezel and glow behind the captures. */
+  .stage::after {
+    content: '';
+    position: absolute;
+    top: calc(50% + 1.5rem);
+    right: calc(var(--phone-right) - 10px);
+    width: calc(var(--phone-w) + 20px);
+    height: calc(var(--phone-h) + 20px);
+    transform: translateY(-50%);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 44px;
+    background-color: #050507;
+    box-shadow: var(--shadow-card), 0 0 90px rgba(245, 196, 0, 0.12);
+  }
+
+  .shot {
+    position: absolute;
+    z-index: 1;
+    top: calc(50% + 1.5rem - var(--phone-h) / 2);
+    right: var(--phone-right);
+    width: var(--phone-w);
+    max-width: none;
+    height: var(--phone-h);
+    margin: 0;
+    border: none;
+    border-radius: 34px;
+    object-fit: cover;
+    clip-path: inset(0 round 34px);
+    transition: clip-path 600ms var(--ease-in-out), transform 600ms var(--ease-in-out);
+  }
+
+  /* Later captures wait below and wipe up over the previous one. */
+  .shotNext {
+    clip-path: inset(100% 0 0 0 round 34px);
+  }
+
+  .shotPast {
+    transform: scale(0.97);
+  }
+}

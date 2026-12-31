@@ -105,7 +105,7 @@ function ProjectsDetailContent() {
                 {p.media && (
                   <section className={styles.block} aria-label={t('details.media')}>
                     <h3 className={styles.label}>{t('details.media')}</h3>
-                    <div className={styles.media}>
+                    <div className={`${styles.media} ${p.media.layout === 'desktop' ? styles.mediaDesktop : ''}`}>
                       {p.media.videos.map((v, i) => (
                         <figure key={v.src} className={styles.shot}>
                           <LoopVideo src={v.src} poster={v.poster} label={p.mediaCaptions?.[i] ?? p.titulo} />

@@ -36,8 +36,7 @@
   line-height: 1.75;
 }
 
-/* spec → implement → verify → ship */
-/* Pipeline: nodes joined by lines with a light pulse travelling along them */
+/* spec → implement → verify → ship: Pipeline.tsx lights it with the scroll */
 .pipe {
   display: flex;
   align-items: center;
@@ -55,8 +54,7 @@
   color: var(--color-text);
 }
 
-.pipeNode::before {
-  content: '';
+.pipeDot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -68,35 +66,17 @@
   position: relative;
   flex: 1;
   min-width: 18px;
-  height: 1px;
+  height: 2px;
   margin: 0 0.8rem;
   overflow: hidden;
   background-color: var(--color-border-strong);
 }
 
-.pipeLine::after {
-  content: '';
+.pipeFill {
   position: absolute;
-  top: -1px;
-  left: -30%;
-  width: 30%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--color-accent));
-  animation: pipeFlow 2.6s linear infinite;
-}
-
-.pipeLine:nth-of-type(2)::after {
-  animation-delay: 0.6s;
-}
-
-.pipeLine:nth-of-type(4)::after {
-  animation-delay: 1.2s;
-}
-
-@keyframes pipeFlow {
-  to {
-    left: 100%;
-  }
+  inset: 0;
+  background-color: var(--color-accent);
+  transform-origin: left;
 }
 
 .grid {

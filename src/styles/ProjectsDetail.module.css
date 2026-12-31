@@ -147,6 +147,7 @@
 }
 
 .name {
+  width: fit-content;
   margin-top: 0.9rem;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   letter-spacing: -0.02em;
@@ -378,4 +379,13 @@
   font-size: 0.74rem;
   line-height: 1.45;
   color: var(--color-text-muted);
+}
+
+/* Desktop captures: wider tiles in their own proportions. */
+.mediaDesktop {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.mediaDesktop .shot img {
+  aspect-ratio: 16 / 10;
 }

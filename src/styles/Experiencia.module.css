@@ -33,7 +33,7 @@
   flex-direction: column;
 }
 
-/* date | rail | content */
+/* date | content */
 .item {
   display: grid;
   grid-template-columns: 150px 24px 1fr;
@@ -49,50 +49,6 @@
   text-align: right;
   padding-top: 0.15rem;
   white-space: nowrap;
-}
-
-.rail {
-  position: relative;
-  justify-self: center;
-  width: 1px;
-  height: 100%;
-  background-color: var(--color-border-strong);
-}
-
-.item:first-child .rail {
-  background: linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 10px,
-    var(--color-border-strong) 10px
-  );
-}
-
-.item:last-child .rail {
-  background: linear-gradient(
-    to bottom,
-    var(--color-border-strong) 0,
-    var(--color-border-strong) calc(100% - 2.5rem),
-    transparent calc(100% - 2.5rem)
-  );
-}
-
-.dot {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background-color: var(--color-bg);
-  border: 1.5px solid var(--color-border-strong);
-}
-
-.dotActive {
-  border-color: var(--color-accent);
-  background-color: var(--color-accent);
-  box-shadow: 0 0 0 4px var(--color-accent-soft);
 }
 
 .content {
@@ -158,18 +114,9 @@
     margin-bottom: 0.35rem;
   }
 
-  .rail {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-  }
-
   .content {
     grid-column: 2;
     grid-row: 2;
-  }
-
-  .item:first-child .rail {
-    background: var(--color-border-strong);
   }
 }
 
@@ -179,12 +126,25 @@
   }
 }
 
-/* Redesign: each position is a card; the section thread replaces the rail. */
+/* Accent edge drawn with the scroll (ExperienceItem.tsx). */
+.edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background-color: var(--color-accent);
+  transform-origin: top;
+}
+
+/* Each position is a card. */
 .timeline {
   gap: 0.9rem;
 }
 
 .item {
+  position: relative;
+  overflow: hidden;
   grid-template-columns: 11rem 1fr;
   gap: 1.6rem;
   padding: 1.4rem;
@@ -202,10 +162,6 @@
 .period {
   text-align: left;
   color: var(--color-accent-text);
-}
-
-.rail {
-  display: none;
 }
 
 .content {

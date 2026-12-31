@@ -1,0 +1,83 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.tag {
+  position: absolute;
+  bottom: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background-color: rgba(9, 9, 11, 0.85);
+  color: #ededf0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+}
+
+.tagBefore {
+  left: 0.85rem;
+}
+
+.tagAfter {
+  right: 0.85rem;
+}
+
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  background-color: var(--color-accent);
+  pointer-events: none;
+}
+
+.handle::after {
+  content: '↔';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 700;
+}
+
+/* Invisible, but it covers the picture and takes every interaction. */
+.range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.frame:has(.range:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}

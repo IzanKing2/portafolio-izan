@@ -1,10 +1,12 @@
 import type { Locale } from '../i18n/config';
 import { mergeLocalized } from '../i18n/utils';
 import betweengamePreview from '../assets/betweengame-preview.png';
+import cumbrePreview from '../assets/projects/cumbre-inicio.png';
+import bitacoraPreview from '../assets/projects/bitacora-hoy.png';
 
 export type PreviewVariant = 'grid' | 'list' | 'api' | 'mobile';
 
-export type ProjectId = 'betweengame' | 'saborsemanal' | 'geekzone';
+export type ProjectId = 'betweengame' | 'saborsemanal' | 'cumbre' | 'bitacora' | 'geekzone';
 
 interface ProjectBase {
   stack: string[];
@@ -44,6 +46,22 @@ export const projectsBase: Record<ProjectId, ProjectBase> = {
     preview: 'grid',
     addressBar: 'saborsemanal.vercel.app',
   },
+  cumbre: {
+    stack: ['JavaScript', 'Python', 'Markdown', 'Node Test Runner'],
+    github: 'https://github.com/IzanKing2/cumbre-app',
+    destacado: false,
+    imagen: cumbrePreview,
+    preview: 'list',
+    addressBar: 'localhost:8770',
+  },
+  bitacora: {
+    stack: ['JavaScript', 'Python', 'Markdown', 'CSS'],
+    github: 'https://github.com/IzanKing2/bitacora',
+    destacado: false,
+    imagen: bitacoraPreview,
+    preview: 'list',
+    addressBar: 'localhost:8765',
+  },
   geekzone: {
     stack: ['Laravel', 'PHP', 'MySQL', 'Docker', 'Nginx', 'JWT', 'Swagger'],
     github: 'https://github.com/IzanKing2/geekzone-ecommerce',
@@ -65,6 +83,7 @@ export interface ProjectFilter {
 
 export const projectFilters: ProjectFilter[] = [
   { id: 'react', label: 'React', match: ['React', 'Next.js'] },
+  { id: 'python', label: 'Python', match: ['Python'] },
   { id: 'laravel', label: 'Laravel', match: ['Laravel'] },
   { id: 'java', label: 'Java', match: ['Java', 'Spring Boot'] },
 ];
@@ -87,6 +106,18 @@ export const projectsI18n: Record<Locale, Record<ProjectId, ProjectTranslations>
       descripcion:
         'A PWA to plan the week of meals: recipes with allergens and portions, an automatic shopping list and offline mode. Business logic lives in transactional PostgreSQL RPCs with RLS and pgTAP tests. Built on a stack outside my formal training — spec-driven from the first line.',
     },
+    cumbre: {
+      titulo: 'Cumbre',
+      subtitulo: 'Personal finance as an expedition',
+      descripcion:
+        'A local app that turns saving into a climb: log expenses in one sentence, set goals, close each month and watch your altitude grow. No accounts, no bank connection and no dependencies: plain JavaScript and Python over Markdown files you can open yourself.',
+    },
+    bitacora: {
+      titulo: 'Bitácora',
+      subtitulo: 'Local, plain-text personal planner',
+      descripcion:
+        'Tasks, kanban, calendar, journal and meeting notes on a single page. Everything is Markdown on your own machine, with quick capture, a command palette and a server that only listens on localhost. Runs on Python alone, with nothing to install.',
+    },
     geekzone: {
       titulo: 'GeekZone',
       subtitulo: 'E-commerce platform',
@@ -106,6 +137,18 @@ export const projectsI18n: Record<Locale, Record<ProjectId, ProjectTranslations>
       subtitulo: 'Planificador semanal de comidas',
       descripcion:
         'PWA para planificar la semana de comidas: recetas con alérgenos y porciones, lista de la compra automática y modo offline. La lógica vive en RPC transaccionales de PostgreSQL con RLS y tests pgTAP. Construido sobre un stack ajeno a mi formación — guiado por especificación desde la primera línea.',
+    },
+    cumbre: {
+      titulo: 'Cumbre',
+      subtitulo: 'Finanzas personales como una expedición',
+      descripcion:
+        'App local que convierte el ahorro en una subida: apuntas gastos en una frase, te pones metas, cierras cada mes y ves cuánta altura ganas. Sin cuentas, sin conectar el banco y sin dependencias: JavaScript y Python sobre ficheros Markdown que puedes abrir tú.',
+    },
+    bitacora: {
+      titulo: 'Bitácora',
+      subtitulo: 'Agenda personal local en texto plano',
+      descripcion:
+        'Tareas, tablero kanban, calendario, diario y notas de reuniones en una sola página. Todo es Markdown en tu equipo, con captura rápida, paleta de comandos y un servidor que solo escucha en localhost. Funciona solo con Python, sin instalar nada más.',
     },
     geekzone: {
       titulo: 'GeekZone',

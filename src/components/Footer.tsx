@@ -5,7 +5,7 @@ import { useSectionHref } from '../hooks/useSectionHref'
 import { socials } from '../data/socials'
 
 function Footer() {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const sectionHref = useSectionHref()
 
   const navLinks = [
@@ -35,6 +35,9 @@ function Footer() {
               {label}
             </a>
           ))}
+          <a href={`/${locale}/evolution`} className={styles.navLink}>
+            {t('evolution.eyebrow')}
+          </a>
         </nav>
 
         <div className={styles.actions}>

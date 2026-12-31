@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
+import { FiArrowRight } from 'react-icons/fi'
 import styles from '../styles/SobreMi.module.css'
 import { useTranslation } from '../i18n/I18nProvider'
+import { reveal } from '../motion'
 
 /** Wraps every occurrence of the product name in <strong>. */
 function highlightProduct(text: string, name: string) {
@@ -10,7 +12,7 @@ function highlightProduct(text: string, name: string) {
 }
 
 function SobreMi() {
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const values = [t('about.value1'), t('about.value2'), t('about.value3'), t('about.value4'), t('about.value5')]
 
   return (
@@ -21,10 +23,7 @@ function SobreMi() {
 
         <motion.div
           className={styles.terminal}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
+          {...reveal}
         >
           <div className={styles.terminalBar}>
             <span className={`${styles.dot} ${styles.dotRed}`} />
@@ -53,6 +52,10 @@ function SobreMi() {
             <span className={styles.cursor} aria-hidden="true" />
           </div>
         </motion.div>
+
+        <a href={`/${locale}/evolution`} className={styles.evolution}>
+          {t('evolution.link')} <FiArrowRight />
+        </a>
       </div>
     </section>
   )

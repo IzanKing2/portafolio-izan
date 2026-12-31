@@ -30,6 +30,12 @@
   --max-width: 1200px;
   --radius: 14px;
   --radius-sm: 8px;
+
+  /* Motion (src/motion.ts mirrors --ease-out for Framer Motion) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 160ms;
+  --dur-fast: 200ms;
 }
 
 [data-theme='light'] {
@@ -232,5 +238,13 @@ body::after {
 @media (max-width: 640px) {
   .thread > section::before {
     top: 4.2rem;
+  }
+}
+
+/* Timing of the cross-page transitions, which index.html turns on. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) {
+    animation-duration: 280ms;
+    animation-timing-function: var(--ease-in-out);
   }
 }
