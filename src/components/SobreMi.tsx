@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import styles from '../styles/SobreMi.module.css'
 import { useTranslation } from '../i18n/I18nProvider'
+import { reveal } from '../motion'
 
 /** Wraps every occurrence of the product name in <strong>. */
 function highlightProduct(text: string, name: string) {
@@ -21,10 +22,7 @@ function SobreMi() {
 
         <motion.div
           className={styles.terminal}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
+          {...reveal}
         >
           <div className={styles.terminalBar}>
             <span className={`${styles.dot} ${styles.dotRed}`} />

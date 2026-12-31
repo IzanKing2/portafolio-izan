@@ -147,6 +147,7 @@
 }
 
 .name {
+  width: fit-content;
   margin-top: 0.9rem;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   letter-spacing: -0.02em;
@@ -387,4 +388,9 @@
 
 .mediaDesktop .shot img {
   aspect-ratio: 16 / 10;
+}
+
+/* The write-up opened from a card shares its title with it (see Proyectos.tsx). */
+.project:target .name {
+  view-transition-name: project-title;
 }

@@ -14,6 +14,8 @@ interface Node {
   /** 0..1 — when (within the formation window) this node starts heading to its target */
   delay: number
   phase: number
+  /** 0 (loose) → 1 (flowed into the thread that runs down the page) */
+  flow: number
   /** 1 → 0 decaying "firing" glow */
   pulse: number
 }
@@ -22,6 +24,9 @@ const START_DELAY = 1200 // ms of free drifting before the brain starts forming
 const FORM_SPAN = 4200 // ms over which nodes are released toward the brain
 const LINK_DIST = 60
 const MOUSE_RADIUS = 120
+/** Scroll window (share of the hero height) in which the brain dissolves. */
+const FLOW_FROM = 0.12
+const FLOW_TO = 0.8
 
 const smoothstep = (t: number) => {
   const c = Math.min(1, Math.max(0, t))
@@ -33,7 +38,8 @@ interface Props {
 }
 
 /**
- * Drifting particle network that gradually organises itself into a brain.
+ * Drifting particle network that gradually organises itself into a brain and,
+ * as the hero scrolls away, pours into the vertical thread of the page.
  * Decorative only — hidden from assistive tech, static for reduced-motion users.
  */
 function NeuralBrainCanvas({ className }: Props) {
@@ -51,6 +57,9 @@ function NeuralBrainCanvas({ className }: Props) {
     let width = 0
     let height = 0
     let brain = { cx: 0, cy: 0, size: 0 }
+    /** Same x as --thread-x in index.css. */
+    let threadX = 0
+    let scroll = 0
 
     const layout = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -59,6 +68,8 @@ function NeuralBrainCanvas({ className }: Props) {
       canvas.width = width * dpr
       canvas.height = height * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      const maxWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--max-width')) || 1200
+      threadX = Math.max(9.6, (width - maxWidth) / 2 - 22.4)
       const wide = width > 960
       // Centre the brain on the right part of the page container, not the window.
       const contentWidth = Math.min(width - 64, 1200)
@@ -72,6 +83,11 @@ function NeuralBrainCanvas({ className }: Props) {
       }
     }
     layout()
+
+    const readScroll = () => {
+      scroll = Math.max(0, -canvas.getBoundingClientRect().top) / (height || 1)
+    }
+    readScroll()
 
     const targetX = (n: Node, t: number) =>
       brain.cx + (n.tx + Math.sin(t * 0.0009 + n.phase) * 0.006) * brain.size
@@ -89,6 +105,7 @@ function NeuralBrainCanvas({ className }: Props) {
       ty: p.y,
       delay: Math.random(),
       phase: Math.random() * Math.PI * 2,
+      flow: 0,
       pulse: 0,
     }))
 
@@ -116,13 +133,19 @@ function NeuralBrainCanvas({ className }: Props) {
         const a = nodes[i]
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j]
-          const dist = Math.hypot(a.x - b.x, a.y - b.y)
-          if (dist < LINK_DIST) {
+          // Links fade as the nodes pour into the thread, where they would all overlap.
+          const loose = 1 - Math.max(a.flow, b.flow)
+          if (loose < 0.05) continue
+          const dx = a.x - b.x
+          const dy = a.y - b.y
+          const distSq = dx * dx + dy * dy
+          if (distSq < LINK_DIST * LINK_DIST) {
+            const dist = Math.sqrt(distSq)
             const glow = Math.max(a.pulse, b.pulse) * 0.35
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
-            ctx.strokeStyle = `rgba(245, 196, 0, ${0.24 * (1 - dist / LINK_DIST) + glow})`
+            ctx.strokeStyle = `rgba(245, 196, 0, ${(0.24 * (1 - dist / LINK_DIST) + glow) * loose})`
             ctx.lineWidth = 0.6
             ctx.stroke()
           }
@@ -160,10 +183,25 @@ function NeuralBrainCanvas({ className }: Props) {
       const dt = Math.min(6, (now - last) / (1000 / 60))
       last = now
 
+      const flowing = (scroll - FLOW_FROM) / (FLOW_TO - FLOW_FROM)
+
       for (const n of nodes) {
         const k = smoothstep((t - START_DELAY - n.delay * FORM_SPAN) / 1800)
 
-        if (k > 0) {
+        // Staggered by `delay`, so the brain unravels instead of moving as a block.
+        n.flow = smoothstep(flowing * 1.6 - n.delay * 0.6)
+
+        if (n.flow > 0) {
+          // End of the flow: spread along the thread, down to the edge of the hero.
+          const endY = height * (0.62 + 0.38 * n.delay)
+          const goalX = targetX(n, t) + (threadX - targetX(n, t)) * n.flow
+          const goalY = targetY(n, t) + (endY - targetY(n, t)) * n.flow
+          n.vx += (goalX - n.x) * 0.03 * dt
+          n.vy += (goalY - n.y) * 0.03 * dt
+          const damping = Math.pow(0.78, dt)
+          n.vx *= damping
+          n.vy *= damping
+        } else if (k > 0) {
           // spring toward the target, stronger as k → 1, with damping so it settles
           n.vx += (targetX(n, t) - n.x) * 0.006 * k * dt
           n.vy += (targetY(n, t) - n.y) * 0.006 * k * dt
@@ -188,7 +226,7 @@ function NeuralBrainCanvas({ className }: Props) {
         if (n.pulse > 0) n.pulse = Math.max(0, n.pulse - 0.014 * dt)
 
         // free-drift phase: bounce off the edges
-        if (k < 1) {
+        if (k < 1 && n.flow === 0) {
           if (n.x < 0 || n.x > width) n.vx *= -1
           if (n.y < 0 || n.y > height) n.vy *= -1
         }
@@ -202,14 +240,28 @@ function NeuralBrainCanvas({ className }: Props) {
       render()
       raf = requestAnimationFrame(frame)
     }
-    raf = requestAnimationFrame(frame)
 
-    const onResize = () => layout()
+    // Only animate while the hero is on screen.
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf)
+      if (!entry.isIntersecting) return
+      last = performance.now()
+      raf = requestAnimationFrame(frame)
+    })
+    observer.observe(canvas)
+
+    const onResize = () => {
+      layout()
+      readScroll()
+    }
+    window.addEventListener('scroll', readScroll, { passive: true })
     window.addEventListener('mousemove', handleMouseMove)
     window.addEventListener('resize', onResize)
 
     return () => {
+      observer.disconnect()
       cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', readScroll)
       window.removeEventListener('mousemove', handleMouseMove)
       window.removeEventListener('resize', onResize)
     }

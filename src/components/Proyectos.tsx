@@ -1,13 +1,30 @@
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { FaGithub } from 'react-icons/fa'
 import { FiArrowRight, FiExternalLink } from 'react-icons/fi'
+import { EASE_OUT } from '../motion'
 import ProjectPreview from './ProjectPreview'
 import styles from '../styles/Proyectos.module.css'
 import { getProjects, matchesFilter, projectFilters } from '../data/projects'
 import { useTranslation } from '../i18n/I18nProvider'
 
 const ALL = 'all'
+
+/** Title taking part in the cross-page transition to its write-up. */
+let transitionTitle: HTMLElement | null = null
+
+/** Names the clicked card's title so the browser morphs it into the write-up's. */
+function markTransition(e: MouseEvent<HTMLElement>) {
+  transitionTitle?.style.removeProperty('view-transition-name')
+  transitionTitle = e.currentTarget.closest('article')?.querySelector('h3') ?? null
+  transitionTitle?.style.setProperty('view-transition-name', 'project-title')
+}
+
+function trackPointer(e: MouseEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
+}
 
 /**
  * Column span of each visible card. The flagship (first project) always leads:
@@ -88,6 +105,7 @@ function Projects() {
                 <motion.article
                   layout="position"
                   key={project.id}
+                  onMouseMove={trackPointer}
                   className={`${styles.card} ${span} ${
                     isFlagship ? styles.flagship : ''
                   }`}
@@ -102,7 +120,7 @@ function Projects() {
                   viewport={{ once: true, margin: '-80px' }}
                   transition={{
                     layout: { type: 'spring', stiffness: 420, damping: 38, mass: 0.9 },
-                    default: { duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: index * 0.06 },
+                    default: { duration: 0.45, ease: EASE_OUT, delay: index * 0.06 },
                   }}
                 >
                   {hasPreview && (
@@ -145,7 +163,7 @@ function Projects() {
                           <FiExternalLink /> {t('projects.liveDemo')}
                         </a>
                       )}
-                      <a href={`/${locale}/projects#${project.id}`} className={styles.link}>
+                      <a href={`/${locale}/projects#${project.id}`} className={styles.link} onClick={markTransition}>
                         {t('projects.viewDetails')} <FiArrowRight />
                       </a>
                       {project.github && (

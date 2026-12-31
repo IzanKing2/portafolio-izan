@@ -5,6 +5,7 @@ import { projectsBase, projectsI18n } from '../../data/projects';
 import { experienceBase, experienceI18n } from '../../data/experience';
 import { methodStepsBase, methodStepsI18n } from '../../data/method';
 import { projectDetailsBase, projectDetailsI18n } from '../../data/projectDetails';
+import { betweenStoryBase, betweenStoryI18n } from '../../data/betweenStory';
 import { statsBase, statsI18n, techGroupsBase, techGroupsI18n } from '../../data/technologies';
 
 describe('UI translation parity (common.json)', () => {
@@ -37,6 +38,10 @@ describe('data translation parity', () => {
 
   it('method steps: base and every locale share the same ids', () => {
     expectSameIds(methodStepsBase, methodStepsI18n, 'methodSteps');
+  });
+
+  it('Between story: base and every locale share the same ids', () => {
+    expectSameIds(betweenStoryBase, betweenStoryI18n, 'betweenStory');
   });
 
   it('stats: base and every locale share the same ids', () => {

@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import Hero from './components/Hero';
 import Proyectos from './components/Proyectos';
+import BetweenStory from './components/BetweenStory';
 import Method from './components/Method';
 import Tecnologias from './components/Tecnologias';
 import SobreMi from './components/SobreMi';
@@ -25,6 +26,7 @@ Object.defineProperty(window, 'matchMedia', {
 describe('sections', () => {
   it('renders Hero', () => { renderWithProviders(<Hero />); });
   it('renders Proyectos', () => { renderWithProviders(<Proyectos />); });
+  it('renders BetweenStory', () => { renderWithProviders(<BetweenStory />); });
   it('renders Method', () => { renderWithProviders(<Method />); });
   it('renders Tecnologias', () => { renderWithProviders(<Tecnologias />); });
   it('renders SobreMi', () => { renderWithProviders(<SobreMi />); });

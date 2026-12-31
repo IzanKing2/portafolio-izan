@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { FiArrowRight } from 'react-icons/fi'
 import styles from '../styles/Contacto.module.css'
 import { useTranslation } from '../i18n/I18nProvider'
+import { reveal } from '../motion'
 import { socials } from '../data/socials'
 
 const EMAIL = 'izanwork2@gmail.com'
@@ -14,10 +15,7 @@ function Contacto() {
     <section id="contact" className={styles.section}>
       <motion.div
         className={styles.block}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.6 }}
+        {...reveal}
       >
         <span className={styles.eyebrow}>{t('contact.eyebrow')}</span>
 
