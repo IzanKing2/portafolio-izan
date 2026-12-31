@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import Hero from './components/Hero';
 import Proyectos from './components/Proyectos';
@@ -8,6 +8,7 @@ import Tecnologias from './components/Tecnologias';
 import SobreMi from './components/SobreMi';
 import Experiencia from './components/Experiencia';
 import Contacto from './components/Contacto';
+import ImageCompare from './components/ImageCompare';
 import { renderWithProviders } from './test-utils';
 
 class MockIntersectionObserver {
@@ -45,6 +46,14 @@ describe('content', () => {
     renderWithProviders(<Proyectos />, { locale: 'en' });
     const demo = screen.getAllByText('Live Demo')[0].closest('a');
     expect(demo).toHaveAttribute('href', 'https://betweengame.com');
+  });
+
+  it('moves the before/after split with the slider', () => {
+    const shot = { src: 'a.jpg', alt: 'a', label: 'a' };
+    renderWithProviders(<ImageCompare label="Compare" before={shot} after={{ ...shot, alt: 'b', label: 'b' }} />);
+    const slider = screen.getByRole('slider', { name: 'Compare' });
+    fireEvent.change(slider, { target: { value: '80' } });
+    expect(slider.parentElement?.style.getPropertyValue('--split')).toBe('80%');
   });
 
   it('renders translated content in Spanish', () => {

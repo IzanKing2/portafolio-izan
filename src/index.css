@@ -241,13 +241,8 @@ body::after {
   }
 }
 
-/* Cross-page transitions between Home and the inner pages. Browsers without
-   support simply navigate as usual. */
+/* Timing of the cross-page transitions, which index.html turns on. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
   ::view-transition-group(*) {
     animation-duration: 280ms;
     animation-timing-function: var(--ease-in-out);

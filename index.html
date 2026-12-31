@@ -11,7 +11,27 @@
         var theme = localStorage.getItem('theme')
         if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme)
       } catch (e) {}
+
+      // Coming from a project card: pair its title with the one of the write-up in the URL hash.
+      addEventListener('pagereveal', function (event) {
+        var project = event.viewTransition && document.getElementById(location.hash.slice(1))
+        var title = project && project.matches('article') && project.querySelector('h2')
+        if (!title) return
+        project.scrollIntoView({ behavior: 'instant' })
+        title.style.viewTransitionName = 'project-title'
+        event.viewTransition.finished.finally(function () {
+          title.style.viewTransitionName = ''
+        })
+      })
     </script>
+    <style>
+      /* Inline: the browser decides on the transition before the bundled CSS is guaranteed. */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
