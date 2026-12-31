@@ -1,5 +1,6 @@
 import type { Locale } from '../i18n/config';
 import { mergeLocalized } from '../i18n/utils';
+import { projectsBase } from './projects';
 
 export type StatId = 'technologies' | 'projects' | 'experience';
 export type TechGroupId = 'frontend' | 'backend' | 'systems' | 'ai-method';
@@ -31,7 +32,7 @@ export interface TechGroup extends TechGroupBase, TechGroupTranslations {
 
 export const statsBase: Record<StatId, StatBase> = {
   technologies: { numero: 16, sufijo: '+' },
-  projects: { numero: 5, sufijo: '' },
+  projects: { numero: Object.keys(projectsBase).length, sufijo: '' },
   experience: { numero: 1, sufijo: '+' },
 };
 

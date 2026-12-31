@@ -1,12 +1,15 @@
 import type { Locale } from '../i18n/config';
 import { mergeLocalized } from '../i18n/utils';
 import { betweenMedia, type ProjectMedia } from './betweenMedia';
+import { bitacoraMedia, cumbreMedia } from './localAppsMedia';
 
 /** Order here is the order on the technical write-ups page. */
 export type ProjectDetailId =
   | 'betweengame'
   | 'gesticab'
   | 'saborsemanal'
+  | 'cumbre'
+  | 'bitacora'
   | 'geekzone';
 
 export type ProjectKind = 'product' | 'professional' | 'academic';
@@ -72,6 +75,18 @@ export const projectDetailsBase: Record<ProjectDetailId, ProjectDetailBase> = {
     kind: 'product',
     demo: 'https://saborsemanal.vercel.app/',
     stack: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'pgTAP', 'PWA'],
+  },
+  cumbre: {
+    kind: 'product',
+    github: 'https://github.com/IzanKing2/cumbre-app',
+    media: cumbreMedia,
+    stack: ['JavaScript', 'Python', 'HTML5', 'CSS3', 'Markdown', 'Node Test Runner'],
+  },
+  bitacora: {
+    kind: 'product',
+    github: 'https://github.com/IzanKing2/bitacora',
+    media: bitacoraMedia,
+    stack: ['JavaScript', 'Python', 'HTML5', 'CSS3', 'Markdown'],
   },
   geekzone: {
     kind: 'academic',
@@ -215,6 +230,71 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
         },
       ],
       calidad: ['Tests de base de datos con pgTAP.'],
+    },
+    cumbre: {
+      titulo: 'Cumbre',
+      subtitulo: 'Finanzas personales como una expedición',
+      resumen:
+        'Aplicación local para seguir un plan de dinero y de vida: gastos e ingresos, metas, cierre de mes, simulación a futuro, inversiones y diario. Cada paso suma metros de altura.',
+      rol: 'Proyecto personal en solitario, publicado con licencia MIT.',
+      mediaCaptions: ['Inicio: el fondo de emergencia como una montaña (datos de demostración)', 'Rutas de Dinero, Carrera y Hogar', 'El plan: metas y reparto mensual'],
+      metricas: [
+        { value: '49', label: 'tests de la lógica' },
+        { value: '0', label: 'dependencias' },
+      ],
+      decisiones: [
+        {
+          title: 'Los datos son tuyos',
+          text: 'Todo se guarda en ficheros Markdown con formato documentado, y al guardar quedan tres copias recientes. El servidor solo escucha en 127.0.0.1.',
+        },
+        {
+          title: 'Apuntar en una frase',
+          text: '«30 gasolina» o «cobré 1.480 ayer»: la app interpreta el texto y enseña lo que ha entendido antes de guardar.',
+        },
+        {
+          title: 'Lógica separada de las vistas',
+          text: 'Las reglas viven en un único módulo que se prueba sin navegador; las vistas solo pintan.',
+        },
+        {
+          title: 'Informa, no opera',
+          text: 'Sigue precios y avisa de los límites que marcas, pero nunca compra ni vende.',
+        },
+      ],
+      calidad: [
+        '49 tests de la lógica con el ejecutor de Node, más pruebas en Python de los avisos y los precios.',
+        'Modo demo con datos inventados sobre una copia temporal, para probarla sin tocar nada.',
+        'Estado: probada en Windows; todavía no se puede usar desde el móvil.',
+      ],
+    },
+    bitacora: {
+      titulo: 'Bitácora',
+      subtitulo: 'Agenda personal local en texto plano',
+      resumen:
+        'Tareas, tablero, calendario, vacaciones, planificación semanal, diario, notas de reuniones y estadísticas en una sola página, sin cuentas y sin nube.',
+      rol: 'Proyecto personal en solitario, publicado con licencia MIT. Su servidor fue la base del de Cumbre.',
+      mediaCaptions: ['La vista Hoy en tema oscuro (datos de demostración)', 'Tablero kanban', 'Calendario con festivos y vacaciones'],
+      metricas: [
+        { value: '9', label: 'vistas' },
+        { value: '0', label: 'dependencias' },
+      ],
+      decisiones: [
+        {
+          title: 'Markdown como base de datos',
+          text: 'Los ficheros se leen, se editan a mano y se versionan sin la app. El formato exacto está documentado.',
+        },
+        {
+          title: 'Escritura segura',
+          text: 'Escritura atómica con copias .bak, para que un corte a mitad no estropee los datos.',
+        },
+        {
+          title: 'Pensada para el teclado',
+          text: 'Captura rápida con Q y paleta de comandos con Ctrl+K.',
+        },
+      ],
+      calidad: [
+        'Modo demo que trabaja sobre una copia temporal.',
+        'Estado: en uso, todavía sin tests automáticos.',
+      ],
     },
     geekzone: {
       titulo: 'GeekZone',
@@ -380,6 +460,71 @@ export const projectDetailsI18n: Record<Locale, Record<ProjectDetailId, ProjectD
         },
       ],
       calidad: ['Database tests with pgTAP.'],
+    },
+    cumbre: {
+      titulo: 'Cumbre',
+      subtitulo: 'Personal finance as an expedition',
+      resumen:
+        'A local app to follow a money and life plan: expenses and income, goals, month closing, future simulation, investments and a journal. Every step adds metres of altitude.',
+      rol: 'Solo personal project, released under the MIT licence.',
+      mediaCaptions: ['Home: the emergency fund as a mountain (demo data)', 'Money, Career and Home routes', 'The plan: goals and monthly split'],
+      metricas: [
+        { value: '49', label: 'logic tests' },
+        { value: '0', label: 'dependencies' },
+      ],
+      decisiones: [
+        {
+          title: 'Your data stays yours',
+          text: 'Everything is stored in Markdown files with a documented format, and each save keeps three recent copies. The server only listens on 127.0.0.1.',
+        },
+        {
+          title: 'Log it in one sentence',
+          text: '"30 petrol" or "got paid 1,480 yesterday" (in Spanish): the app parses the text and shows what it understood before saving.',
+        },
+        {
+          title: 'Logic separated from views',
+          text: 'The rules live in a single module tested without a browser; views only render.',
+        },
+        {
+          title: 'It informs, it never trades',
+          text: 'It tracks prices and warns about the limits you set, but never buys or sells.',
+        },
+      ],
+      calidad: [
+        '49 logic tests on the Node test runner, plus Python tests for alerts and prices.',
+        'Demo mode with made-up data on a temporary copy, so it can be tried without touching anything.',
+        'Status: tested on Windows; not usable from a phone yet.',
+      ],
+    },
+    bitacora: {
+      titulo: 'Bitácora',
+      subtitulo: 'Local, plain-text personal planner',
+      resumen:
+        'Tasks, board, calendar, holidays, weekly planning, journal, meeting notes and statistics on a single page, with no accounts and no cloud.',
+      rol: "Solo personal project, released under the MIT licence. Its server was the starting point for Cumbre's.",
+      mediaCaptions: ['The Today view in the dark theme (demo data)', 'Kanban board', 'Calendar with public holidays and time off'],
+      metricas: [
+        { value: '9', label: 'views' },
+        { value: '0', label: 'dependencies' },
+      ],
+      decisiones: [
+        {
+          title: 'Markdown as the database',
+          text: 'Files can be read, edited by hand and versioned without the app. The exact format is documented.',
+        },
+        {
+          title: 'Safe writes',
+          text: 'Atomic writes with .bak copies, so an interruption halfway does not damage the data.',
+        },
+        {
+          title: 'Built for the keyboard',
+          text: 'Quick capture with Q and a command palette with Ctrl+K.',
+        },
+      ],
+      calidad: [
+        'Demo mode that works on a temporary copy.',
+        'Status: in use, no automated tests yet.',
+      ],
     },
     geekzone: {
       titulo: 'GeekZone',

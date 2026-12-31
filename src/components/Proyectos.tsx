@@ -82,11 +82,13 @@ function Projects() {
           <AnimatePresence mode="popLayout">
             {visible.map((project, index) => {
               const isFlagship = project.id === flagshipId
+              const span = spanClass(index, visible.length, flagshipVisible)
+              const hasPreview = isFlagship || span === styles.spanHalf
               return (
                 <motion.article
                   layout="position"
                   key={project.id}
-                  className={`${styles.card} ${spanClass(index, visible.length, flagshipVisible)} ${
+                  className={`${styles.card} ${span} ${
                     isFlagship ? styles.flagship : ''
                   }`}
                   initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
@@ -103,14 +105,14 @@ function Projects() {
                     default: { duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: index * 0.06 },
                   }}
                 >
-                  {isFlagship && (
+                  {hasPreview && (
                     <div className={styles.preview}>
                       {project.imagen ? (
-                        <img src={project.imagen} alt={project.titulo} className={styles.image} />
+                        <img src={project.imagen} alt={project.titulo} className={styles.image} loading="lazy" decoding="async" />
                       ) : (
                         <ProjectPreview variant={project.preview} addressBar={project.addressBar} />
                       )}
-                      <span className={styles.flagshipTag}>{t('projects.flagship')}</span>
+                      {isFlagship && <span className={styles.flagshipTag}>{t('projects.flagship')}</span>}
                       {project.demo && <span className={styles.liveTag}>{t('projects.live')}</span>}
                     </div>
                   )}

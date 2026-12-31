@@ -379,3 +379,12 @@
   line-height: 1.45;
   color: var(--color-text-muted);
 }
+
+/* Desktop captures: wider tiles in their own proportions. */
+.mediaDesktop {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.mediaDesktop .shot img {
+  aspect-ratio: 16 / 10;
+}
