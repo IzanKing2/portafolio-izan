@@ -1,26 +1,37 @@
+/* JS moves both with the `translate` property, so `transform` stays free for
+   centring and the hover scale. */
 .dot,
 .ring {
   position: fixed;
+  top: 0;
+  left: 0;
   pointer-events: none;
   z-index: 9999;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   mix-blend-mode: difference;
+  opacity: 0;
 }
 
 .dot {
   width: 8px;
   height: 8px;
-  background-color: var(--color-text);
+  background-color: #ededf0;
 }
 
 .ring {
   width: 32px;
   height: 32px;
-  border: 1.5px solid var(--color-text);
-  background: transparent;
+  border: 1.5px solid #ededf0;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.dotVisible {
+  opacity: 1;
+}
+
+.ringVisible {
   opacity: 0.7;
-  transition: transform 0.2s, opacity 0.2s;
 }
 
 .ringHover {
